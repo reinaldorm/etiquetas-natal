@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Etiquetas de Natal</title>
+<meta name="claude:search" content="Editor de etiquetas de preço para uma moldura de Natal em A4. Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="language" content="pt-BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop tool, festive but tidy
+   IDEA a print shop's proof table: the poster sits on a green felt stage, the controls are the job ticket
+   PICTURE the live A4 tag itself, large, redrawn as you type
+   COLOUR felt green stage, white/charcoal panel, Christmas red for actions, gold for highlights
+   TYPE Fredoka for headings, Instrument Sans for controls
+   LAYOUT laptop: poster left on the stage, controls column right; phone: poster on top, controls below */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ed,#141110);--panel:light-dark(#ffffff,#1f1a18);--ink:light-dark(#231a17,#f3ece8);--mute:light-dark(#6d625d,#b3a7a1);--line:light-dark(#e2ddd8,#3a322e);--field:light-dark(#faf8f6,#2a2320);--stage:#11402a;--stage2:#0c3120;--red:#c8102e;--red2:#a10c20;--gold:#e2b33c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,"Instrument Sans",sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.05}
+h2{font-size:16px;margin-bottom:10px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.stage{background:radial-gradient(120% 90% at 50% 0%,#175236 0%,var(--stage) 45%,var(--stage2) 100%);display:flex;flex-direction:column;gap:14px;padding:18px max(3vw,16px,env(safe-area-inset-left,0px));min-height:0}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff}
+.stage-top p{margin:2px 0 0;color:#cfe3d6;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip[aria-pressed=true]{background:#fff;color:var(--stage);border-color:#fff;font-weight:600}
+.chip.add{border-style:dashed}
+.sheet{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.sheet svg{height:100%;max-height:calc(100vh - 150px);width:auto;max-width:100%;aspect-ratio:595/842;box-shadow:0 18px 40px #00000059;background:#fff}
+.panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 28px 18px}
+.sec{padding-block:16px;border-bottom:1px solid var(--line)}
+.sec:first-child{padding-top:0}
+.sec:last-child{border-bottom:0}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:16px/1.3 "Instrument Sans",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+textarea{resize:vertical;min-height:64px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.range{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center}
+.range output{font-variant-numeric:tabular-nums;font-size:13px;text-align:right;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--red)}
+input[type=color]{width:44px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:3px}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink);font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14px/1 "Instrument Sans",sans-serif;border-radius:8px;padding:11px 14px;cursor:pointer;border:1px solid var(--line);background:var(--field);color:var(--ink);min-height:44px}
+button:hover{border-color:var(--mute)}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.primary:hover{background:var(--red2)}
+button.ghost{background:transparent;border-color:#ffffff40;color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.status{font-size:13px;min-height:18px;margin-top:10px;color:var(--mute)}
+.status.err{color:var(--red)}
+@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.stage{min-height:auto}.sheet svg{height:auto;width:min(100%,520px);max-height:none}.panel{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+</style>
+
+<div class="app">
+  <section class="stage">
+    <div class="stage-top">
+      <div><h1>Etiquetas de Natal</h1><p>Ponto do Biscoito &middot; A4 &middot; tudo exporta em vetor</p></div>
+      <div class="btns"><button class="ghost" id="dup" type="button">Duplicar</button><button class="ghost" id="del" type="button">Excluir</button></div>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Produtos"></div>
+    <div class="sheet" id="sheet"><svg id="tag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842"><g id="Background"></g><g id="Price tag text"></g></svg></div>
+  </section>
+
+  <aside class="panel">
+    <div class="sec">
+      <h2>Produto</h2>
+      <label for="name">Nome do produto (Enter para quebrar a linha)</label>
+      <textarea id="name" rows="2"></textarea>
+      <label for="detail">Linha de detalhe</label>
+      <input type="text" id="detail">
+      <div class="row">
+        <div><label for="prefix">Moeda</label><input type="text" id="prefix"></div>
+        <div><label for="price">Preço</label><input type="text" id="price" inputmode="decimal"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Texto do nome</h2>
+      <div class="row3">
+        <div><label for="nameFont">Fonte</label><select id="nameFont" class="fontSel"></select></div>
+        <div><label for="nameSize">Tamanho</label><div class="range"><input type="range" id="nameSize" min="18" max="80"><output for="nameSize"></output></div></div>
+        <div><label for="nameColor">Cor</label><input type="color" id="nameColor"></div>
+      </div>
+      <label for="detailSize">Tamanho da linha de detalhe</label>
+      <div class="range"><input type="range" id="detailSize" min="12" max="60"><output for="detailSize"></output></div>
+      <label class="check"><input type="checkbox" id="upper"> Nome do produto em maiúsculas</label>
+      <label class="check"><input type="checkbox" id="nameOutline"> Contorno branco e sombra verde (estilo do título)</label>
+    </div>
+
+    <div class="sec">
+      <h2>Texto do preço</h2>
+      <div class="row3">
+        <div><label for="priceFont">Fonte</label><select id="priceFont" class="fontSel"></select></div>
+        <div><label for="priceSize">Tamanho</label><div class="range"><input type="range" id="priceSize" min="40" max="200"><output for="priceSize"></output></div></div>
+        <div><label for="priceColor">Cor</label><input type="color" id="priceColor"></div>
+      </div>
+      <label for="prefixRatio">Tamanho da moeda (% do preço)</label>
+      <div class="range"><input type="range" id="prefixRatio" min="30" max="100"><output for="prefixRatio"></output></div>
+      <label class="check"><input type="checkbox" id="prefixTop"> Alinhar a moeda ao topo dos números</label>
+      <label class="check"><input type="checkbox" id="priceOutline"> Contorno branco e sombra verde (estilo do título)</label>
+    </div>
+
+    <div class="sec">
+      <h2>Posição</h2>
+      <label for="centerY">Altura na página</label>
+      <div class="range"><input type="range" id="centerY" min="300" max="620"><output for="centerY"></output></div>
+      <label for="maxW">Largura máxima (nomes longos diminuem para caber)</label>
+      <div class="range"><input type="range" id="maxW" min="250" max="540"><output for="maxW"></output></div>
+      <label for="gap">Espaço antes do preço</label>
+      <div class="range"><input type="range" id="gap" min="0" max="80"><output for="gap"></output></div>
+    </div>
+
+    <div class="sec">
+      <h2>Fundo e fontes</h2>
+      <div class="btns">
+        <span class="file"><button type="button" tabindex="-1">Carregar fundo SVG</button><input type="file" id="bgFile" accept=".svg,image/svg+xml" aria-label="Carregar fundo SVG"></span>
+        <button type="button" id="bgReset">Usar moldura padrão</button>
+        <span class="file"><button type="button" tabindex="-1">Adicionar fonte</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff" aria-label="Adicionar fonte"></span>
+      </div>
+      <p class="note">O fundo é ajustado ao A4. Fontes: TTF, OTF ou WOFF (não WOFF2). As fontes adicionadas aparecem nas duas listas.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Exportar</h2>
+      <div class="btns">
+        <button class="primary" type="button" id="pdfOne">PDF desta etiqueta</button>
+        <button class="primary" type="button" id="pdfAll">PDF de todas as etiquetas</button>
+        <button type="button" id="svgOne">SVG desta etiqueta</button>
+      </div>
+      <p class="note">O texto vira formas vetoriais, então o PDF imprime igual em qualquer computador. Uma página A4 por produto.</p>
+      <div class="status" id="status" role="status"></div>
+      <button type="button" id="reset" style="margin-top:12px">Restaurar configurações</button>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js"></script>
+<script>
+{
+const W = 595, H = 842, CX = W / 2;
+const FONTS = [
+  ['lilita', 'Lilita One', 'lilita-one-latin-400'], ['fredoka', 'Fredoka SemiBold', 'fredoka-latin-600'],
+  ['baloo', 'Baloo 2 ExtraBold', 'baloo-2-latin-800'], ['titan', 'Titan One', 'titan-one-latin-400'],
+  ['luckiest', 'Luckiest Guy', 'luckiest-guy-latin-400'], ['bebas', 'Bebas Neue', 'bebas-neue-latin-400'],
+  ['anton', 'Anton', 'anton-latin-400'], ['oswald', 'Oswald SemiBold', 'oswald-latin-600'],
+  ['archivo', 'Archivo Black', 'archivo-black-latin-400'], ['montserrat', 'Montserrat ExtraBold', 'montserrat-latin-800'],
+  ['poppins', 'Poppins Bold', 'poppins-latin-700'], ['robotoc', 'Roboto Condensed Bold', 'roboto-condensed-latin-700'],
+  ['pacifico', 'Pacifico (cursiva)', 'pacifico-latin-400'], ['lobster', 'Lobster (cursiva)', 'lobster-latin-400'],
+].map(([id, label, f]) => ({ id, label, file: 'fonts/' + f + '-normal.woff' }));
+const fontCache = {};
+const DEFAULT_STYLE = { nameFont: 'fredoka', nameSize: 40, nameColor: '#2a1b17', detailSize: 26, upper: true, nameOutline: false,
+  priceFont: 'lilita', priceSize: 120, priceColor: '#c8102e', prefixRatio: 50, prefixTop: true, priceOutline: true,
+  centerY: 455, maxW: 470, gap: 22 };
+const DEFAULT_PRODUCTS = [
+  { name: 'Batata Pringles\nOriginal', detail: '104g POR APENAS:', prefix: 'R$', price: '13,99' },
+  { name: 'Panetone Bauducco\nFrutas', detail: '500g POR APENAS:', prefix: 'R$', price: '24,90' },
+];
+let style = { ...DEFAULT_STYLE }, products = DEFAULT_PRODUCTS.map(p => ({ ...p })), cur = 0;
+try { const s = JSON.parse(localStorage.getItem('xmasTags.v1') || 'null'); if (s && s.products && s.products.length) { style = { ...DEFAULT_STYLE, ...s.style }; products = s.products; } } catch (e) {}
+let bgMarkup = '';
+const $ = id => document.getElementById(id);
+const tag = $('tag'), bgG = tag.querySelector('#Background'), txtG = tag.querySelector('[id="Price tag text"]');
+const statusEl = $('status');
+function status(msg, err) { statusEl.textContent = msg; statusEl.className = 'status' + (err ? ' err' : ''); }
+function save() { try { localStorage.setItem('xmasTags.v1', JSON.stringify({ style, products })); } catch (e) {} }
+
+function getFont(id) {
+  if (!fontCache[id]) {
+    const f = FONTS.find(x => x.id === id) || FONTS[0];
+    fontCache[id] = fetch(f.file).then(r => { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); }).then(b => opentype.parse(b));
+  }
+  return fontCache[id];
+}
+function fillFontSelects() {
+  document.querySelectorAll('.fontSel').forEach(sel => {
+    const v = sel.value;
+    sel.innerHTML = '';
+    FONTS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.label; sel.appendChild(o); });
+    if (v) sel.value = v;
+  });
+}
+
+/* ---------- background ---------- */
+function sanitizeSvg(text) {
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error('not an SVG');
+  root.querySelectorAll('script,foreignObject,iframe').forEach(n => n.remove());
+  root.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+    if (/^on/i.test(a.name) || (/href$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
+  }));
+  let vb = (root.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (vb.length !== 4 || vb.some(isNaN)) vb = [0, 0, parseFloat(root.getAttribute('width')) || W, parseFloat(root.getAttribute('height')) || H];
+  const s = Math.max(W / vb[2], H / vb[3]);
+  const tx = (W - vb[2] * s) / 2 - vb[0] * s, ty = (H - vb[3] * s) / 2 - vb[1] * s;
+  const inner = [...root.childNodes].map(n => new XMLSerializer().serializeToString(n)).join('');
+  return `<g transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${s.toFixed(5)})">${inner}</g>`;
+}
+function setBackground(markup) {
+  bgMarkup = markup;
+  const frag = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`, 'image/svg+xml');
+  bgG.replaceChildren(...[...frag.documentElement.childNodes].map(n => document.importNode(n, true)));
+}
+async function loadDefaultBg() {
+  try { const t = await (await fetch('frame.svg')).text(); setBackground(sanitizeSvg(t)); }
+  catch (e) { status('Não foi possível carregar a moldura padrão. Carregue seu fundo SVG abaixo.', true); }
+}
+
+/* ---------- text layout ---------- */
+function shape(font, text, size, maxW) {
+  let w = font.getAdvanceWidth(text, size, { kerning: true });
+  if (w > maxW) { size = size * maxW / w; w = maxW; }
+  const bb = font.getPath(text, 0, 0, size, { kerning: true }).getBoundingBox();
+  return { font, text, size, w, top: bb.y1, bot: bb.y2 };
+}
+function styled(d, size, fill, outline) {
+  if (!outline) return `<path d="${d}" fill="${fill}"/>`;
+  const sw = (size * 0.12).toFixed(2);
+  return `<path d="${d}" fill="#0f4527" stroke="#0f4527" stroke-width="${sw}" stroke-linejoin="round" transform="translate(0 ${(size * 0.04).toFixed(2)})"/>`
+    + `<path d="${d}" fill="#ffffff" stroke="#ffffff" stroke-width="${(size * 0.095).toFixed(2)}" stroke-linejoin="round"/>`
+    + `<path d="${d}" fill="${fill}"/>`;
+}
+async function textMarkup(p) {
+  const [nf, pf] = await Promise.all([getFont(style.nameFont), getFont(style.priceFont)]);
+  const up = s => style.upper ? s.toLocaleUpperCase('pt-BR') : s;
+  const blocks = [];
+  const nameLines = (p.name || '').split('\n').map(s => s.trim()).filter(Boolean).map(up);
+  nameLines.forEach((t, i) => blocks.push({ kind: 'name', gap: i ? style.nameSize * 0.18 : 0, sh: shape(nf, t, style.nameSize, style.maxW) }));
+  if ((p.detail || '').trim()) blocks.push({ kind: 'detail', gap: blocks.length ? style.nameSize * 0.3 : 0, sh: shape(nf, p.detail.trim(), style.detailSize, style.maxW) });
+  let price = null;
+  if ((p.price || '').trim() || (p.prefix || '').trim()) {
+    let vs = style.priceSize, ps = vs * style.prefixRatio / 100;
+    const vt = (p.price || '').trim(), pt = (p.prefix || '').trim();
+    const sp = pt && vt ? vs * 0.1 : 0;
+    let total = (pt ? pf.getAdvanceWidth(pt, ps, { kerning: true }) : 0) + sp + (vt ? pf.getAdvanceWidth(vt, vs, { kerning: true }) : 0);
+    if (total > style.maxW) { const k = style.maxW / total; vs *= k; ps *= k; }
+    const v = vt ? shape(pf, vt, vs, 1e9) : null, pr = pt ? shape(pf, pt, ps, 1e9) : null;
+    const spc = pt && vt ? vs * 0.1 : 0;
+    const w = (pr ? pr.w : 0) + spc + (v ? v.w : 0);
+    const capV = v ? -pf.getPath('0', 0, 0, vs).getBoundingBox().y1 : 0;
+    const capP = pr ? -pf.getPath('0', 0, 0, ps).getBoundingBox().y1 : 0;
+    const shift = (style.prefixTop && pr && v) ? -(capV - capP) : 0;
+    const top = Math.min(v ? v.top : 0, pr ? pr.top + shift : 0), bot = Math.max(v ? v.bot : 0, pr ? pr.bot + shift : 0);
+    price = { v, pr, spc, w, shift, top, bot, size: vs };
+    blocks.push({ kind: 'price', gap: blocks.length ? style.gap : 0, price });
+  }
+  const height = blocks.reduce((h, b) => h + b.gap + (b.kind === 'price' ? b.price.bot - b.price.top : b.sh.bot - b.sh.top), 0);
+  let y = style.centerY - height / 2, out = '';
+  for (const b of blocks) {
+    y += b.gap;
+    if (b.kind === 'price') {
+      const P = b.price, base = y - P.top;
+      let x = CX - P.w / 2, d = '';
+      if (P.pr) { out += styled(pf.getPath(P.pr.text, x, base + P.shift, P.pr.size, { kerning: true }).toPathData(2), P.size, style.priceColor, style.priceOutline); x += P.pr.w + P.spc; }
+      if (P.v) out += styled(pf.getPath(P.v.text, x, base, P.v.size, { kerning: true }).toPathData(2), P.size, style.priceColor, style.priceOutline);
+      y = base + P.bot;
+    } else {
+      const s = b.sh, base = y - s.top;
+      out += styled(s.font.getPath(s.text, CX - s.w / 2, base, s.size, { kerning: true }).toPathData(2), s.size, style.nameColor, style.nameOutline);
+      y = base + s.bot;
+    }
+  }
+  return out;
+}
+let renderTick = 0;
+async function render() {
+  const t = ++renderTick;
+  try {
+    const m = await textMarkup(products[cur]);
+    if (t !== renderTick) return;
+    const frag = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${m}</svg>`, 'image/svg+xml');
+    txtG.replaceChildren(...[...frag.documentElement.childNodes].map(n => document.importNode(n, true)));
+  } catch (e) { status('Não foi possível carregar uma fonte. Tente outra.', true); }
+}
+
+/* ---------- UI binding ---------- */
+const fields = ['name', 'detail', 'prefix', 'price'];
+const styleIds = Object.keys(DEFAULT_STYLE);
+function chipLabel(p, i) { return (p.name || '').split('\n')[0].trim() || `Etiqueta ${i + 1}`; }
+function drawChips() {
+  const c = $('chips');
+  c.innerHTML = '';
+  products.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = chipLabel(p, i);
+    b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
+    b.onclick = () => { cur = i; loadProduct(); };
+    c.appendChild(b);
+  });
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'chip add'; add.textContent = '+ Nova etiqueta';
+  add.onclick = () => { products.push({ name: '', detail: 'POR APENAS:', prefix: 'R$', price: '' }); cur = products.length - 1; loadProduct(); $('name').focus(); };
+  c.appendChild(add);
+  $('del').disabled = products.length < 2;
+}
+function loadProduct() { fields.forEach(f => $(f).value = products[cur][f] || ''); drawChips(); render(); save(); }
+function loadStyle() {
+  styleIds.forEach(k => { const el = $(k); if (el.type === 'checkbox') el.checked = !!style[k]; else el.value = style[k]; });
+  document.querySelectorAll('output').forEach(o => o.textContent = $(o.htmlFor.value).value);
+}
+fields.forEach(f => $(f).addEventListener('input', e => { products[cur][f] = e.target.value; if (f === 'name') drawChips(); render(); save(); }));
+styleIds.forEach(k => $(k).addEventListener('input', e => {
+  const el = e.target;
+  style[k] = el.type === 'checkbox' ? el.checked : (el.type === 'range' ? +el.value : el.value);
+  const o = document.querySelector(`output[for="${k}"]`); if (o) o.textContent = el.value;
+  render(); save();
+}));
+$('dup').onclick = () => { products.splice(cur + 1, 0, { ...products[cur] }); cur++; loadProduct(); };
+$('del').onclick = () => { if (products.length < 2) return; products.splice(cur, 1); cur = Math.max(0, cur - 1); loadProduct(); };
+$('reset').onclick = () => { style = { ...DEFAULT_STYLE }; products = DEFAULT_PRODUCTS.map(p => ({ ...p })); cur = 0; loadStyle(); loadProduct(); status('Configurações restauradas.'); };
+
+$('bgFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { setBackground(sanitizeSvg(await f.text())); status(`Fundo “${f.name}” carregado.`); }
+  catch (err) { status('Não foi possível ler esse arquivo como SVG.', true); }
+  e.target.value = '';
+});
+$('bgReset').onclick = () => { loadDefaultBg(); status('Moldura padrão restaurada.'); };
+let upN = 0;
+$('fontFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const font = opentype.parse(await f.arrayBuffer());
+    const id = 'up' + (++upN), label = f.name.replace(/\.(ttf|otf|woff)$/i, '');
+    FONTS.push({ id, label, file: '' }); fontCache[id] = Promise.resolve(font);
+    fillFontSelects(); status(`Fonte “${label}” adicionada às duas listas.`);
+  } catch (err) { status('Não foi possível ler essa fonte. Use TTF, OTF ou WOFF.', true); }
+  e.target.value = '';
+});
+
+/* ---------- export ---------- */
+const dlPromise = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+function fileBase(p) { return ('Etiqueta Natal - ' + (chipLabel(p, cur).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'produto')).slice(0, 80); }
+async function saveFile(filename, blob) {
+  const dl = await Promise.race([dlPromise, new Promise(r => setTimeout(() => r(undefined), 4000))]);
+  if (!dl && window.claude) { status('O download não está liberado para você nesta página. Peça o arquivo a quem compartilhou o link.', true); return; }
+  if (dl) {
+    try { await dl.save({ filename, data: blob }); status(`Salvo: ${filename}`); }
+    catch (e) { status(e && e.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar o arquivo aqui.', e && e.code !== 'declined'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  status(`Salvo: ${filename}`);
+}
+async function composedSvg(p) {
+  const m = await textMarkup(p);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="Background">${bgMarkup}</g><g id="Price tag text">${m}</g></svg>`;
+}
+async function makePdf(list) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4', compress: true });
+  const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:595px;height:842px;overflow:hidden';
+  document.body.appendChild(holder);
+  try {
+    for (let i = 0; i < list.length; i++) {
+      if (i) doc.addPage('a4', 'portrait');
+      holder.innerHTML = await composedSvg(list[i]);
+      status(`Gerando página ${i + 1} de ${list.length}…`);
+      await window.svg2pdf.svg2pdf(holder.firstElementChild, doc, { x: 0, y: 0, width: pw, height: ph });
+    }
+  } finally { holder.remove(); }
+  return doc.output('blob');
+}
+function busy(on) { ['pdfOne', 'pdfAll', 'svgOne'].forEach(id => $(id).disabled = on); }
+$('pdfOne').onclick = async () => {
+  busy(true);
+  try { await saveFile(fileBase(products[cur]) + '.pdf', await makePdf([products[cur]])); }
+  catch (e) { status('Falha ao exportar o PDF: ' + (e && e.message || e), true); } finally { busy(false); }
+};
+$('pdfAll').onclick = async () => {
+  busy(true);
+  try { await saveFile(`Etiquetas Natal - ${products.length} produtos.pdf`, await makePdf(products)); }
+  catch (e) { status('Falha ao exportar o PDF: ' + (e && e.message || e), true); } finally { busy(false); }
+};
+$('svgOne').onclick = async () => {
+  busy(true);
+  try { await saveFile(fileBase(products[cur]) + '.svg', new Blob([await composedSvg(products[cur])], { type: 'image/svg+xml' })); }
+  catch (e) { status('Falha ao exportar o SVG.', true); } finally { busy(false); }
+};
+
+fillFontSelects();
+loadStyle();
+loadProduct();
+loadDefaultBg();
+}
+</script>
+
+</body>
+</html>
