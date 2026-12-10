@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>Etiquetas Ponto do Biscoito</title>
-<meta name="claude:search" content="Editor de etiquetas de preço em A4 com dois modelos, Natal e Oferta (em pé ou deitada), escolhidos em abas no topo. Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
+<meta name="claude:search" content="Editor de etiquetas de preço em A4 com dois modelos, Natal e Oferta (em pé, deitada ou 2 por folha), escolhidos em abas no topo. Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="language" content="pt-BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,7 @@ button:disabled{opacity:.55;cursor:wait}
         <button class="tpl-btn" type="button" role="tab" data-tpl="oferta" aria-selected="false"><img src="oferta_retrato.svg" alt=""><span>Oferta</span></button>
       </div>
       <div class="orient" id="orient" role="group" aria-label="Folha" hidden>
-        <button type="button" data-o="p" aria-pressed="true">Em pé</button><button type="button" data-o="l" aria-pressed="false">Deitada</button>
+        <button type="button" data-o="p" aria-pressed="true">Em pé</button><button type="button" data-o="l" aria-pressed="false">Deitada</button><button type="button" data-o="2" aria-pressed="false">2 por folha</button>
       </div>
     </div>
     <div class="chips" id="chips" role="toolbar" aria-label="Produtos"></div>
@@ -179,6 +179,8 @@ const FRAMES = [
   { id: 'natal', label: 'Natal', sub: 'retrato', file: 'frame.svg', w: 595, h: 842, cy: [300, 620, 455], mw: [250, 540, 470], shadow: '#0f4527' },
   { id: 'oferta-l', label: 'Oferta', sub: 'paisagem', file: 'oferta_paisagem.svg', w: 842, h: 595, cy: [250, 520, 390], mw: [300, 740, 640], shadow: '#5a2a0e' },
   { id: 'oferta-p', label: 'Oferta', sub: 'retrato', file: 'oferta_retrato.svg', w: 595, h: 842, cy: [290, 720, 500], mw: [250, 480, 450], shadow: '#5a2a0e' },
+  { id: 'oferta-2', label: 'Oferta 2 por folha', sub: '2 por folha', file: 'oferta_2x.svg', w: 595, h: 842, lw: 842, lh: 595,
+    slots: [{ x: 0, y: 0, s: 595 / 842 }, { x: 0, y: 421, s: 595 / 842 }], cy: [250, 520, 390], mw: [300, 740, 640], shadow: '#5a2a0e' },
 ];
 let W = 595, H = 842, CX = W / 2, FR = FRAMES[0];
 const FONTS = [
@@ -310,13 +312,17 @@ async function textMarkup(p) {
   }
   return out;
 }
+function slotWrap(m) {
+  if (!FR.slots) return m;
+  return FR.slots.map((t, i) => `<g id="Texto ${i + 1}" transform="translate(${t.x} ${t.y}) scale(${t.s.toFixed(6)})">${m}</g>`).join('');
+}
 let renderTick = 0;
 async function render() {
   const t = ++renderTick;
   try {
     const m = await textMarkup(products[cur]);
     if (t !== renderTick) return;
-    const frag = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${m}</svg>`, 'image/svg+xml');
+    const frag = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${slotWrap(m)}</svg>`, 'image/svg+xml');
     txtG.replaceChildren(...[...frag.documentElement.childNodes].map(n => document.importNode(n, true)));
   } catch (e) { status('Não foi possível carregar uma fonte. Tente outra.', true); }
 }
@@ -327,7 +333,7 @@ function applyFrame(id, keepPos) {
   if (!keepPos && prev) style.framePos[prev.id] = { centerY: style.centerY, maxW: style.maxW };
   FR = FRAMES.find(x => x.id === id) || FRAMES[0];
   style.frame = FR.id;
-  W = FR.w; H = FR.h; CX = W / 2;
+  W = FR.w; H = FR.h; CX = (FR.lw || W) / 2;
   tag.setAttribute('viewBox', `0 0 ${W} ${H}`); tag.setAttribute('width', W * 2); tag.setAttribute('height', H * 2);
   const pos = style.framePos[FR.id] || { centerY: FR.cy[2], maxW: FR.mw[2] };
   if (!keepPos) { style.centerY = pos.centerY; style.maxW = pos.maxW; }
@@ -336,16 +342,18 @@ function applyFrame(id, keepPos) {
   style.centerY = Math.min(FR.cy[1], Math.max(FR.cy[0], style.centerY));
   style.maxW = Math.min(FR.mw[1], Math.max(FR.mw[0], style.maxW));
   const isOf = FR.id !== 'natal';
-  if (isOf) style.ofertaOrient = FR.id === 'oferta-l' ? 'l' : 'p';
-  $('subtitle').textContent = `${isOf ? 'Oferta' : 'Natal'} · A4 ${W > H ? 'deitada' : 'em pé'} · tudo exporta em vetor`;
+  const ORI = { 'oferta-p': 'p', 'oferta-l': 'l', 'oferta-2': '2' };
+  if (isOf) style.ofertaOrient = ORI[FR.id];
+  $('subtitle').textContent = FR.slots ? 'Oferta · 2 etiquetas iguais por folha A4 em pé (corte no meio) · tudo exporta em vetor' : `${isOf ? 'Oferta' : 'Natal'} · A4 ${W > H ? 'deitada' : 'em pé'} · tudo exporta em vetor`;
   document.querySelectorAll('.tpl-btn').forEach(b => b.setAttribute('aria-selected', (b.dataset.tpl === 'oferta') === isOf ? 'true' : 'false'));
   $('orient').hidden = !isOf;
-  document.querySelectorAll('#orient button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.o === 'l') === (FR.id === 'oferta-l') ? 'true' : 'false'));
+  document.querySelectorAll('#orient button').forEach(b => b.setAttribute('aria-pressed', isOf && b.dataset.o === ORI[FR.id] ? 'true' : 'false'));
   const h = HASH_OF[FR.id];
   if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   loadStyle(); loadDefaultBg(); render(); save();
 }
-const HASH_OF = { 'natal': 'natal', 'oferta-p': 'oferta', 'oferta-l': 'oferta-deitada' };
+const HASH_OF = { 'natal': 'natal', 'oferta-p': 'oferta', 'oferta-l': 'oferta-deitada', 'oferta-2': 'oferta-2-por-folha' };
+const ID_OF_ORI = { p: 'oferta-p', l: 'oferta-l', '2': 'oferta-2' };
 function frameFromHash() {
   const h = location.hash.slice(1);
   return Object.keys(HASH_OF).find(k => HASH_OF[k] === h) || null;
@@ -353,9 +361,9 @@ function frameFromHash() {
 function drawFrames() {
   document.querySelectorAll('.tpl-btn').forEach(b => b.onclick = () => {
     if (b.dataset.tpl === 'natal') applyFrame('natal');
-    else if (FR.id === 'natal') applyFrame(style.ofertaOrient === 'l' ? 'oferta-l' : 'oferta-p');
+    else if (FR.id === 'natal') applyFrame(ID_OF_ORI[style.ofertaOrient] || 'oferta-p');
   });
-  document.querySelectorAll('#orient button').forEach(b => b.onclick = () => applyFrame(b.dataset.o === 'l' ? 'oferta-l' : 'oferta-p'));
+  document.querySelectorAll('#orient button').forEach(b => b.onclick = () => applyFrame(ID_OF_ORI[b.dataset.o]));
   window.addEventListener('hashchange', () => { const id = frameFromHash(); if (id && id !== FR.id) applyFrame(id); });
 }
 
@@ -431,7 +439,7 @@ async function saveFile(filename, blob) {
 }
 async function composedSvg(p) {
   const m = await textMarkup(p);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="Background">${bgMarkup}</g><g id="Price tag text">${m}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g id="Background">${bgMarkup}</g><g id="Price tag text">${slotWrap(m)}</g></svg>`;
 }
 async function makePdf(list) {
   const { jsPDF } = window.jspdf;

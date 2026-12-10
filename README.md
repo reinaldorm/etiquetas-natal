@@ -6,6 +6,7 @@ Publicado com GitHub Pages:
 - Natal: https://reinaldorm.github.io/etiquetas-natal/#natal
 - Oferta (em pé): https://reinaldorm.github.io/etiquetas-natal/#oferta
 - Oferta (deitada): https://reinaldorm.github.io/etiquetas-natal/#oferta-deitada
+- Oferta (2 por folha): https://reinaldorm.github.io/etiquetas-natal/#oferta-2-por-folha
 
 - `index.html` — a página
 - `frame.svg` — moldura de Natal
