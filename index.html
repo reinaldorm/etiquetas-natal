@@ -6,8 +6,8 @@
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Etiquetas de Natal</title>
-<meta name="claude:search" content="Editor de etiquetas de preço com molduras em A4 (Natal e Oferta, retrato ou paisagem). Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
+<title>Etiquetas Ponto do Biscoito</title>
+<meta name="claude:search" content="Editor de etiquetas de preço em A4 com dois modelos, Natal e Oferta (em pé ou deitada), escolhidos em abas no topo. Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="language" content="pt-BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,11 +36,17 @@ h2{font-size:16px;margin-bottom:10px}
 .chip[aria-pressed=true]{background:#fff;color:var(--stage);border-color:#fff;font-weight:600}
 .chip.add{border-style:dashed}
 .sheet{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.sheet svg{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);box-shadow:0 18px 40px #00000059;background:#fff}
-.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.frame-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;font:500 13px/1.2 "Instrument Sans",sans-serif;color:var(--ink);min-height:44px;text-align:center}
-.frame-opt img{width:100%;height:64px;object-fit:contain}
-.frame-opt[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.sheet svg{width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:0 18px 40px #00000059;background:#fff}
+.orient[hidden]{display:none}
+.tpl-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tpl{display:flex;gap:8px}
+.tpl-btn{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:12px;border:1px solid #ffffff38;background:#ffffff14;color:#fff;font:600 17px/1 Fredoka,"Instrument Sans",sans-serif;min-height:56px}
+.tpl-btn:hover{border-color:#ffffff80}
+.tpl-btn img{height:44px;width:auto;border-radius:4px;background:#fff;display:block}
+.tpl-btn[aria-selected=true]{background:#fff;color:var(--stage);border-color:#fff}
+.orient{display:inline-flex;border:1px solid #ffffff45;border-radius:999px;overflow:hidden}
+.orient button{background:transparent;color:#fff;border:0;border-radius:0;min-height:44px;padding:8px 16px;font-weight:600}
+.orient button[aria-pressed=true]{background:#fff;color:var(--stage)}
 .panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 28px 18px}
 .sec{padding-block:16px;border-bottom:1px solid var(--line)}
 .sec:first-child{padding-top:0}
@@ -75,19 +81,23 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="app">
   <section class="stage">
     <div class="stage-top">
-      <div><h1>Etiquetas de preço</h1><p id="subtitle">Ponto do Biscoito &middot; A4 &middot; tudo exporta em vetor</p></div>
+      <div><h1>Etiquetas Ponto do Biscoito</h1><p id="subtitle">A4 &middot; tudo exporta em vetor</p></div>
       <div class="btns"><button class="ghost" id="dup" type="button">Duplicar</button><button class="ghost" id="del" type="button">Excluir</button></div>
+    </div>
+    <div class="tpl-bar">
+      <div class="tpl" role="tablist" aria-label="Modelo">
+        <button class="tpl-btn" type="button" role="tab" data-tpl="natal" aria-selected="false"><img src="frame.svg" alt=""><span>Natal</span></button>
+        <button class="tpl-btn" type="button" role="tab" data-tpl="oferta" aria-selected="false"><img src="oferta_retrato.svg" alt=""><span>Oferta</span></button>
+      </div>
+      <div class="orient" id="orient" role="group" aria-label="Folha" hidden>
+        <button type="button" data-o="p" aria-pressed="true">Em pé</button><button type="button" data-o="l" aria-pressed="false">Deitada</button>
+      </div>
     </div>
     <div class="chips" id="chips" role="toolbar" aria-label="Produtos"></div>
     <div class="sheet" id="sheet"><svg id="tag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="1190" height="1684"><g id="Background"></g><g id="Price tag text"></g></svg></div>
   </section>
 
   <aside class="panel">
-    <div class="sec">
-      <h2>Moldura</h2>
-      <div class="frames" id="frames" role="group" aria-label="Moldura"></div>
-    </div>
-
     <div class="sec">
       <h2>Produto</h2>
       <label for="name">Nome do produto (Enter para quebrar a linha)</label>
@@ -183,7 +193,7 @@ const FONTS = [
 const fontCache = {};
 const DEFAULT_STYLE = { nameFont: 'fredoka', nameSize: 40, nameColor: '#2a1b17', detailSize: 26, upper: true, nameOutline: false,
   priceFont: 'lilita', priceSize: 120, priceColor: '#c8102e', prefixRatio: 50, prefixTop: true, priceOutline: true,
-  centerY: 455, maxW: 470, gap: 22, frame: 'natal', framePos: {} };
+  centerY: 455, maxW: 470, gap: 22, frame: 'natal', framePos: {}, ofertaOrient: 'p' };
 const DEFAULT_PRODUCTS = [
   { name: 'Batata Pringles\nOriginal', detail: '104g POR APENAS:', prefix: 'R$', price: '13,99' },
   { name: 'Panetone Bauducco\nFrutas', detail: '500g POR APENAS:', prefix: 'R$', price: '24,90' },
@@ -325,26 +335,33 @@ function applyFrame(id, keepPos) {
   cy.min = FR.cy[0]; cy.max = FR.cy[1]; mw.min = FR.mw[0]; mw.max = FR.mw[1];
   style.centerY = Math.min(FR.cy[1], Math.max(FR.cy[0], style.centerY));
   style.maxW = Math.min(FR.mw[1], Math.max(FR.mw[0], style.maxW));
-  $('subtitle').textContent = `Ponto do Biscoito · A4 ${W > H ? 'paisagem' : 'retrato'} · tudo exporta em vetor`;
-  document.querySelectorAll('.frame-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === FR.id ? 'true' : 'false'));
+  const isOf = FR.id !== 'natal';
+  if (isOf) style.ofertaOrient = FR.id === 'oferta-l' ? 'l' : 'p';
+  $('subtitle').textContent = `${isOf ? 'Oferta' : 'Natal'} · A4 ${W > H ? 'deitada' : 'em pé'} · tudo exporta em vetor`;
+  document.querySelectorAll('.tpl-btn').forEach(b => b.setAttribute('aria-selected', (b.dataset.tpl === 'oferta') === isOf ? 'true' : 'false'));
+  $('orient').hidden = !isOf;
+  document.querySelectorAll('#orient button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.o === 'l') === (FR.id === 'oferta-l') ? 'true' : 'false'));
+  const h = HASH_OF[FR.id];
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
   loadStyle(); loadDefaultBg(); render(); save();
 }
+const HASH_OF = { 'natal': 'natal', 'oferta-p': 'oferta', 'oferta-l': 'oferta-deitada' };
+function frameFromHash() {
+  const h = location.hash.slice(1);
+  return Object.keys(HASH_OF).find(k => HASH_OF[k] === h) || null;
+}
 function drawFrames() {
-  const c = $('frames');
-  FRAMES.forEach(fr => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'frame-opt'; b.dataset.id = fr.id;
-    const img = document.createElement('img'); img.src = fr.file; img.alt = '';
-    const t = document.createElement('span'); t.textContent = `${fr.label} (${fr.sub})`;
-    b.append(img, t);
-    b.onclick = () => applyFrame(fr.id);
-    c.appendChild(b);
+  document.querySelectorAll('.tpl-btn').forEach(b => b.onclick = () => {
+    if (b.dataset.tpl === 'natal') applyFrame('natal');
+    else if (FR.id === 'natal') applyFrame(style.ofertaOrient === 'l' ? 'oferta-l' : 'oferta-p');
   });
+  document.querySelectorAll('#orient button').forEach(b => b.onclick = () => applyFrame(b.dataset.o === 'l' ? 'oferta-l' : 'oferta-p'));
+  window.addEventListener('hashchange', () => { const id = frameFromHash(); if (id && id !== FR.id) applyFrame(id); });
 }
 
 /* ---------- UI binding ---------- */
 const fields = ['name', 'detail', 'prefix', 'price'];
-const styleIds = Object.keys(DEFAULT_STYLE).filter(k => k !== 'frame' && k !== 'framePos');
+const styleIds = Object.keys(DEFAULT_STYLE).filter(k => k !== 'frame' && k !== 'framePos' && k !== 'ofertaOrient');
 function chipLabel(p, i) { return (p.name || '').split('\n')[0].trim() || `Etiqueta ${i + 1}`; }
 function drawChips() {
   const c = $('chips');
@@ -454,7 +471,8 @@ $('svgOne').onclick = async () => {
 fillFontSelects();
 drawFrames();
 FR = null;
-applyFrame(style.frame || 'natal', true);
+const hashFrame = frameFromHash();
+if (hashFrame && hashFrame !== style.frame) { FR = FRAMES.find(x => x.id === (style.frame || 'natal')); applyFrame(hashFrame); } else applyFrame(style.frame || 'natal', true);
 loadProduct();
 }
 </script>

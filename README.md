@@ -1,8 +1,11 @@
-# Etiquetas de Natal — Ponto do Biscoito
+# Etiquetas Ponto do Biscoito
 
 Editor de etiquetas de preço com molduras em A4 (Natal; Oferta em paisagem ou retrato). Digite o produto e o preço, escolha as fontes e exporte PDF (vetorial) ou SVG.
 
-Publicado com GitHub Pages: https://reinaldorm.github.io/etiquetas-natal/
+Publicado com GitHub Pages:
+- Natal: https://reinaldorm.github.io/etiquetas-natal/#natal
+- Oferta (em pé): https://reinaldorm.github.io/etiquetas-natal/#oferta
+- Oferta (deitada): https://reinaldorm.github.io/etiquetas-natal/#oferta-deitada
 
 - `index.html` — a página
 - `frame.svg` — moldura de Natal
