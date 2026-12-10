@@ -7,7 +7,7 @@
 </head>
 <body>
 <title>Etiquetas de Natal</title>
-<meta name="claude:search" content="Editor de etiquetas de preço para uma moldura de Natal em A4. Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
+<meta name="claude:search" content="Editor de etiquetas de preço com molduras em A4 (Natal e Oferta, retrato ou paisagem). Digite o nome do produto e o preço, escolha fontes, tamanhos e cores, e exporte um PDF ou SVG vetorial, uma página ou uma página por produto. Price tag maker, label editor.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="language" content="pt-BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,11 @@ h2{font-size:16px;margin-bottom:10px}
 .chip[aria-pressed=true]{background:#fff;color:var(--stage);border-color:#fff;font-weight:600}
 .chip.add{border-style:dashed}
 .sheet{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.sheet svg{height:100%;max-height:calc(100vh - 150px);width:auto;max-width:100%;aspect-ratio:595/842;box-shadow:0 18px 40px #00000059;background:#fff}
+.sheet svg{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);box-shadow:0 18px 40px #00000059;background:#fff}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.frame-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;font:500 13px/1.2 "Instrument Sans",sans-serif;color:var(--ink);min-height:44px;text-align:center}
+.frame-opt img{width:100%;height:64px;object-fit:contain}
+.frame-opt[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 28px 18px}
 .sec{padding-block:16px;border-bottom:1px solid var(--line)}
 .sec:first-child{padding-top:0}
@@ -65,20 +69,25 @@ button:disabled{opacity:.55;cursor:wait}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .status{font-size:13px;min-height:18px;margin-top:10px;color:var(--mute)}
 .status.err{color:var(--red)}
-@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.stage{min-height:auto}.sheet svg{height:auto;width:min(100%,520px);max-height:none}.panel{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}.stage{min-height:auto}.sheet svg{width:min(100%,560px);height:auto;max-height:none}.panel{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 </style>
 
 <div class="app">
   <section class="stage">
     <div class="stage-top">
-      <div><h1>Etiquetas de Natal</h1><p>Ponto do Biscoito &middot; A4 &middot; tudo exporta em vetor</p></div>
+      <div><h1>Etiquetas de preço</h1><p id="subtitle">Ponto do Biscoito &middot; A4 &middot; tudo exporta em vetor</p></div>
       <div class="btns"><button class="ghost" id="dup" type="button">Duplicar</button><button class="ghost" id="del" type="button">Excluir</button></div>
     </div>
     <div class="chips" id="chips" role="toolbar" aria-label="Produtos"></div>
-    <div class="sheet" id="sheet"><svg id="tag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842"><g id="Background"></g><g id="Price tag text"></g></svg></div>
+    <div class="sheet" id="sheet"><svg id="tag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="1190" height="1684"><g id="Background"></g><g id="Price tag text"></g></svg></div>
   </section>
 
   <aside class="panel">
+    <div class="sec">
+      <h2>Moldura</h2>
+      <div class="frames" id="frames" role="group" aria-label="Moldura"></div>
+    </div>
+
     <div class="sec">
       <h2>Produto</h2>
       <label for="name">Nome do produto (Enter para quebrar a linha)</label>
@@ -101,7 +110,7 @@ button:disabled{opacity:.55;cursor:wait}
       <label for="detailSize">Tamanho da linha de detalhe</label>
       <div class="range"><input type="range" id="detailSize" min="12" max="60"><output for="detailSize"></output></div>
       <label class="check"><input type="checkbox" id="upper"> Nome do produto em maiúsculas</label>
-      <label class="check"><input type="checkbox" id="nameOutline"> Contorno branco e sombra verde (estilo do título)</label>
+      <label class="check"><input type="checkbox" id="nameOutline"> Contorno branco e sombra (estilo do título)</label>
     </div>
 
     <div class="sec">
@@ -114,7 +123,7 @@ button:disabled{opacity:.55;cursor:wait}
       <label for="prefixRatio">Tamanho da moeda (% do preço)</label>
       <div class="range"><input type="range" id="prefixRatio" min="30" max="100"><output for="prefixRatio"></output></div>
       <label class="check"><input type="checkbox" id="prefixTop"> Alinhar a moeda ao topo dos números</label>
-      <label class="check"><input type="checkbox" id="priceOutline"> Contorno branco e sombra verde (estilo do título)</label>
+      <label class="check"><input type="checkbox" id="priceOutline"> Contorno branco e sombra (estilo do título)</label>
     </div>
 
     <div class="sec">
@@ -131,10 +140,10 @@ button:disabled{opacity:.55;cursor:wait}
       <h2>Fundo e fontes</h2>
       <div class="btns">
         <span class="file"><button type="button" tabindex="-1">Carregar fundo SVG</button><input type="file" id="bgFile" accept=".svg,image/svg+xml" aria-label="Carregar fundo SVG"></span>
-        <button type="button" id="bgReset">Usar moldura padrão</button>
+        <button type="button" id="bgReset">Voltar à moldura escolhida</button>
         <span class="file"><button type="button" tabindex="-1">Adicionar fonte</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff" aria-label="Adicionar fonte"></span>
       </div>
-      <p class="note">O fundo é ajustado ao A4. Fontes: TTF, OTF ou WOFF (não WOFF2). As fontes adicionadas aparecem nas duas listas.</p>
+      <p class="note">Um fundo carregado substitui a moldura escolhida e é ajustado à página. Fontes: TTF, OTF ou WOFF (não WOFF2). As fontes adicionadas aparecem nas duas listas.</p>
     </div>
 
     <div class="sec">
@@ -156,7 +165,12 @@ button:disabled{opacity:.55;cursor:wait}
 <script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js"></script>
 <script>
 {
-const W = 595, H = 842, CX = W / 2;
+const FRAMES = [
+  { id: 'natal', label: 'Natal', sub: 'retrato', file: 'frame.svg', w: 595, h: 842, cy: [300, 620, 455], mw: [250, 540, 470], shadow: '#0f4527' },
+  { id: 'oferta-l', label: 'Oferta', sub: 'paisagem', file: 'oferta_paisagem.svg', w: 842, h: 595, cy: [250, 520, 400], mw: [300, 740, 660], shadow: '#5a2a0e' },
+  { id: 'oferta-p', label: 'Oferta', sub: 'retrato', file: 'oferta_retrato.svg', w: 595, h: 842, cy: [460, 760, 615], mw: [250, 470, 440], shadow: '#5a2a0e' },
+];
+let W = 595, H = 842, CX = W / 2, FR = FRAMES[0];
 const FONTS = [
   ['lilita', 'Lilita One', 'lilita-one-latin-400'], ['fredoka', 'Fredoka SemiBold', 'fredoka-latin-600'],
   ['baloo', 'Baloo 2 ExtraBold', 'baloo-2-latin-800'], ['titan', 'Titan One', 'titan-one-latin-400'],
@@ -169,13 +183,13 @@ const FONTS = [
 const fontCache = {};
 const DEFAULT_STYLE = { nameFont: 'fredoka', nameSize: 40, nameColor: '#2a1b17', detailSize: 26, upper: true, nameOutline: false,
   priceFont: 'lilita', priceSize: 120, priceColor: '#c8102e', prefixRatio: 50, prefixTop: true, priceOutline: true,
-  centerY: 455, maxW: 470, gap: 22 };
+  centerY: 455, maxW: 470, gap: 22, frame: 'natal', framePos: {} };
 const DEFAULT_PRODUCTS = [
   { name: 'Batata Pringles\nOriginal', detail: '104g POR APENAS:', prefix: 'R$', price: '13,99' },
   { name: 'Panetone Bauducco\nFrutas', detail: '500g POR APENAS:', prefix: 'R$', price: '24,90' },
 ];
-let style = { ...DEFAULT_STYLE }, products = DEFAULT_PRODUCTS.map(p => ({ ...p })), cur = 0;
-try { const s = JSON.parse(localStorage.getItem('xmasTags.v1') || 'null'); if (s && s.products && s.products.length) { style = { ...DEFAULT_STYLE, ...s.style }; products = s.products; } } catch (e) {}
+let style = { ...DEFAULT_STYLE, framePos: {} }, products = DEFAULT_PRODUCTS.map(p => ({ ...p })), cur = 0;
+try { const s = JSON.parse(localStorage.getItem('xmasTags.v1') || 'null'); if (s && s.products && s.products.length) { style = { ...DEFAULT_STYLE, ...s.style, framePos: { ...(s.style && s.style.framePos || {}) } }; products = s.products; } } catch (e) {}
 let bgMarkup = '';
 const $ = id => document.getElementById(id);
 const tag = $('tag'), bgG = tag.querySelector('#Background'), txtG = tag.querySelector('[id="Price tag text"]');
@@ -220,8 +234,13 @@ function setBackground(markup) {
   const frag = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`, 'image/svg+xml');
   bgG.replaceChildren(...[...frag.documentElement.childNodes].map(n => document.importNode(n, true)));
 }
+const bgCache = {};
 async function loadDefaultBg() {
-  try { const t = await (await fetch('frame.svg')).text(); setBackground(sanitizeSvg(t)); }
+  const fr = FR;
+  try {
+    if (!bgCache[fr.id]) bgCache[fr.id] = sanitizeSvg(await (await fetch(fr.file)).text());
+    if (fr === FR) setBackground(bgCache[fr.id]);
+  }
   catch (e) { status('Não foi possível carregar a moldura padrão. Carregue seu fundo SVG abaixo.', true); }
 }
 
@@ -234,8 +253,8 @@ function shape(font, text, size, maxW) {
 }
 function styled(d, size, fill, outline) {
   if (!outline) return `<path d="${d}" fill="${fill}"/>`;
-  const sw = (size * 0.12).toFixed(2);
-  return `<path d="${d}" fill="#0f4527" stroke="#0f4527" stroke-width="${sw}" stroke-linejoin="round" transform="translate(0 ${(size * 0.04).toFixed(2)})"/>`
+  const sw = (size * 0.12).toFixed(2), sc = FR.shadow;
+  return `<path d="${d}" fill="${sc}" stroke="${sc}" stroke-width="${sw}" stroke-linejoin="round" transform="translate(0 ${(size * 0.04).toFixed(2)})"/>`
     + `<path d="${d}" fill="#ffffff" stroke="#ffffff" stroke-width="${(size * 0.095).toFixed(2)}" stroke-linejoin="round"/>`
     + `<path d="${d}" fill="${fill}"/>`;
 }
@@ -292,9 +311,40 @@ async function render() {
   } catch (e) { status('Não foi possível carregar uma fonte. Tente outra.', true); }
 }
 
+/* ---------- frames ---------- */
+function applyFrame(id, keepPos) {
+  const prev = FR;
+  if (!keepPos && prev) style.framePos[prev.id] = { centerY: style.centerY, maxW: style.maxW };
+  FR = FRAMES.find(x => x.id === id) || FRAMES[0];
+  style.frame = FR.id;
+  W = FR.w; H = FR.h; CX = W / 2;
+  tag.setAttribute('viewBox', `0 0 ${W} ${H}`); tag.setAttribute('width', W * 2); tag.setAttribute('height', H * 2);
+  const pos = style.framePos[FR.id] || { centerY: FR.cy[2], maxW: FR.mw[2] };
+  if (!keepPos) { style.centerY = pos.centerY; style.maxW = pos.maxW; }
+  const cy = $('centerY'), mw = $('maxW');
+  cy.min = FR.cy[0]; cy.max = FR.cy[1]; mw.min = FR.mw[0]; mw.max = FR.mw[1];
+  style.centerY = Math.min(FR.cy[1], Math.max(FR.cy[0], style.centerY));
+  style.maxW = Math.min(FR.mw[1], Math.max(FR.mw[0], style.maxW));
+  $('subtitle').textContent = `Ponto do Biscoito · A4 ${W > H ? 'paisagem' : 'retrato'} · tudo exporta em vetor`;
+  document.querySelectorAll('.frame-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === FR.id ? 'true' : 'false'));
+  loadStyle(); loadDefaultBg(); render(); save();
+}
+function drawFrames() {
+  const c = $('frames');
+  FRAMES.forEach(fr => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'frame-opt'; b.dataset.id = fr.id;
+    const img = document.createElement('img'); img.src = fr.file; img.alt = '';
+    const t = document.createElement('span'); t.textContent = `${fr.label} (${fr.sub})`;
+    b.append(img, t);
+    b.onclick = () => applyFrame(fr.id);
+    c.appendChild(b);
+  });
+}
+
 /* ---------- UI binding ---------- */
 const fields = ['name', 'detail', 'prefix', 'price'];
-const styleIds = Object.keys(DEFAULT_STYLE);
+const styleIds = Object.keys(DEFAULT_STYLE).filter(k => k !== 'frame' && k !== 'framePos');
 function chipLabel(p, i) { return (p.name || '').split('\n')[0].trim() || `Etiqueta ${i + 1}`; }
 function drawChips() {
   const c = $('chips');
@@ -326,7 +376,7 @@ styleIds.forEach(k => $(k).addEventListener('input', e => {
 }));
 $('dup').onclick = () => { products.splice(cur + 1, 0, { ...products[cur] }); cur++; loadProduct(); };
 $('del').onclick = () => { if (products.length < 2) return; products.splice(cur, 1); cur = Math.max(0, cur - 1); loadProduct(); };
-$('reset').onclick = () => { style = { ...DEFAULT_STYLE }; products = DEFAULT_PRODUCTS.map(p => ({ ...p })); cur = 0; loadStyle(); loadProduct(); status('Configurações restauradas.'); };
+$('reset').onclick = () => { const fid = FR.id; style = { ...DEFAULT_STYLE, framePos: {} }; products = DEFAULT_PRODUCTS.map(p => ({ ...p })); cur = 0; FR = null; applyFrame(fid); loadProduct(); status('Configurações restauradas.'); };
 
 $('bgFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -334,7 +384,7 @@ $('bgFile').addEventListener('change', async e => {
   catch (err) { status('Não foi possível ler esse arquivo como SVG.', true); }
   e.target.value = '';
 });
-$('bgReset').onclick = () => { loadDefaultBg(); status('Moldura padrão restaurada.'); };
+$('bgReset').onclick = () => { loadDefaultBg(); status('Moldura restaurada.'); };
 let upN = 0;
 $('fontFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -349,7 +399,7 @@ $('fontFile').addEventListener('change', async e => {
 
 /* ---------- export ---------- */
 const dlPromise = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
-function fileBase(p) { return ('Etiqueta Natal - ' + (chipLabel(p, cur).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'produto')).slice(0, 80); }
+function fileBase(p) { return (`Etiqueta ${FR.label} - ` + (chipLabel(p, cur).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'produto')).slice(0, 80); }
 async function saveFile(filename, blob) {
   const dl = await Promise.race([dlPromise, new Promise(r => setTimeout(() => r(undefined), 4000))]);
   if (!dl && window.claude) { status('O download não está liberado para você nesta página. Peça o arquivo a quem compartilhou o link.', true); return; }
@@ -368,14 +418,15 @@ async function composedSvg(p) {
 }
 async function makePdf(list) {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4', compress: true });
+  const orient = W > H ? 'landscape' : 'portrait';
+  const doc = new jsPDF({ orientation: orient, unit: 'pt', format: 'a4', compress: true });
   const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
   const holder = document.createElement('div');
-  holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:595px;height:842px;overflow:hidden';
+  holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;height:${H}px;overflow:hidden`;
   document.body.appendChild(holder);
   try {
     for (let i = 0; i < list.length; i++) {
-      if (i) doc.addPage('a4', 'portrait');
+      if (i) doc.addPage('a4', orient);
       holder.innerHTML = await composedSvg(list[i]);
       status(`Gerando página ${i + 1} de ${list.length}…`);
       await window.svg2pdf.svg2pdf(holder.firstElementChild, doc, { x: 0, y: 0, width: pw, height: ph });
@@ -391,7 +442,7 @@ $('pdfOne').onclick = async () => {
 };
 $('pdfAll').onclick = async () => {
   busy(true);
-  try { await saveFile(`Etiquetas Natal - ${products.length} produtos.pdf`, await makePdf(products)); }
+  try { await saveFile(`Etiquetas ${FR.label} - ${products.length} produtos.pdf`, await makePdf(products)); }
   catch (e) { status('Falha ao exportar o PDF: ' + (e && e.message || e), true); } finally { busy(false); }
 };
 $('svgOne').onclick = async () => {
@@ -401,9 +452,10 @@ $('svgOne').onclick = async () => {
 };
 
 fillFontSelects();
-loadStyle();
+drawFrames();
+FR = null;
+applyFrame(style.frame || 'natal', true);
 loadProduct();
-loadDefaultBg();
 }
 </script>
 
